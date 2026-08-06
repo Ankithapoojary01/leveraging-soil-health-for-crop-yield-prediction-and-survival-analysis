@@ -1,0 +1,5 @@
+models/*.sav
+models/*.pkl
+.ipynb_checkpoints/
+catboost_info/
+*.db

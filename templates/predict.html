@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Predict - Leveraging Soil Health for Predictive Crop Yield and Survival Analysis</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+  <link href="../static/img/favicon.png" rel="icon">
+  <link href="../static/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Icon Font Stylesheet -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="../static/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../static/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="../static/vendor/aos/aos.css" rel="stylesheet">
+  <link href="../static/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="../static/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="../static/css/main.css" rel="stylesheet">
+  <!-- Predict Page CSS -->
+  <link href="../static/css/predict.css" rel="stylesheet">
+  <!-- Toast CSS -->
+  <link href="../static/css/register.css" rel="stylesheet">
+  <!-- Soil Health Form CSS -->
+  <link href="../static/css/soil-health-form.css" rel="stylesheet">
+
+
+
+</head>
+
+<body class="index-page">
+
+  <header id="header" class="header d-flex align-items-center sticky-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center">
+
+      <a href="/home" class="logo d-flex align-items-center me-auto">
+       
+        <h1 style="color: #366730;"><i class="fa fa-seedling me-2"></i> Soil<span style="color:#d9232d;">Health</span></h1>
+      </a>
+      <nav id="navmenu" class="navmenu">
+        <ul>
+         <li><a href="/home">Home</a></li>
+         <li class="dropdown">
+            <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Data Visualization</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="/graph1">Crop Visualization</a></li>
+              <li><a class="dropdown-item" href="/graph2">Yield Visualization</a></li>
+              <li><a class="dropdown-item" href="/graph3">Survival Visualization</a></li>
+            </ul>
+          </li>
+          <li class="dropdown">
+            <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Notebooks</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="../static/Crop.html">Crop Notebook</a></li>
+              <li><a class="dropdown-item" href="../static/Yield.html">Yield Notebook</a></li>
+              <li><a class="dropdown-item" href="../static/Survival .html">Survival Notebook</a></li>
+            </ul>
+          </li>
+          <li><a href="/" >Logout</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container">
+      {% if error %}
+      <div class="toast error">
+          <div class="toast-icon">
+              ⚠
+          </div>
+          <div class="toast-content">
+              {{ error }}
+          </div>
+          <button class="toast-close" onclick="closeToast(this)">×</button>
+          <div class="toast-progress"></div>
+      </div>
+      {% endif %}
+      {% if msg %}
+      <div class="toast {% if msg_type == 'success' %}success{% else %}error{% endif %}">
+          <div class="toast-icon">
+              {% if msg_type == 'success' %}✓{% else %}⚠{% endif %}
+          </div>
+          <div class="toast-content">
+              {{ msg }}
+          </div>
+          <button class="toast-close" onclick="closeToast(this)">×</button>
+          <div class="toast-progress"></div>
+      </div>
+      {% endif %}
+  </div>
+   
+  <div class="form-container">
+      <h3 class="form-title">Predict Crop Yield and Survival using Soil Health Data</h3>
+      <form id="soil-form" action="/predict" method="POST">
+          <div class="soil-inputs-grid">
+              <div class="form-group">
+                  <label for="PH">pH Level</label>
+                  <input type="text" name="PH" id="PH" placeholder="Enter pH value (0-14)" required>
+              </div>
+              
+              <div class="form-group">
+                  <label for="EC">Electrical Conductivity (EC)</label>
+                  <input type="text" name="EC" id="EC" placeholder="Enter EC value" required>
+              </div>
+              
+              <div class="form-group">
+                  <label for="Organic_Carbon">Organic Carbon (%)</label>
+                  <input type="text" name="Organic_Carbon" id="Organic_Carbon" placeholder="Enter organic carbon %" required>
+              </div>
+              
+              <div class="form-group">
+                  <label for="Available_N">Available Nitrogen (kg/ha)</label>
+                  <input type="text" name="Available_N" id="Available_N" placeholder="Enter available N" required>
+              </div>
+              
+              <div class="form-group">
+                  <label for="Available_P">Available Phosphorus (kg/ha)</label>
+                  <input type="text" name="Available_P" id="Available_P" placeholder="Enter available P" required>
+              </div>
+              
+              <div class="form-group">
+                  <label for="Available_K">Available Potassium (kg/ha)</label>
+                  <input type="text" name="Available_K" id="Available_K" placeholder="Enter available K" required>
+              </div>
+              
+              <div class="form-group">
+                  <label for="Available_S">Available Sulfur (kg/ha)</label>
+                  <input type="text" name="Available_S" id="Available_S" placeholder="Enter available S" required>
+              </div>
+              
+              <div class="form-group">
+                  <label for="Available_Zn">Available Zinc (ppm)</label>
+                  <input type="text" name="Available_Zn" id="Available_Zn" placeholder="Enter available Zn" required>
+              </div>
+              
+              <div class="form-group">
+                  <label for="Available_B">Available Boron (ppm)</label>
+                  <input type="text" name="Available_B" id="Available_B" placeholder="Enter available B" required>
+              </div>
+              
+              <div class="form-group">
+                  <label for="Available_Fe">Available Iron (ppm)</label>
+                  <input type="text" name="Available_Fe" id="Available_Fe" placeholder="Enter available Fe" required>
+              </div>
+              
+              <div class="form-group">
+                  <label for="Available_Mn">Available Manganese (ppm)</label>
+                  <input type="text" name="Available_Mn" id="Available_Mn" placeholder="Enter available Mn" required>
+              </div>
+              
+              <div class="form-group">
+                  <label for="Available_Cu">Available Copper (ppm)</label>
+                  <input type="text" name="Available_Cu" id="Available_Cu" placeholder="Enter available Cu" required>
+              </div>
+          </div>
+          
+          <div class="button-group">
+              <button type="submit" id="submit-btn">Predict Crop Yield & Survival</button>
+              <button type="button" id="clear-btn">Clear Form</button>
+          </div>
+      </form>
+  </div>
+
+
+ 
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="../static/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="../static/vendor/php-email-form/validate.js"></script>
+  <script src="../static/vendor/aos/aos.js"></script>
+  <script src="../static/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="../static/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="../static/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="../static/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="../static/vendor/waypoints/noframework.waypoints.js"></script>
+  <script src="../static/vendor/swiper/swiper-bundle.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="../static/js/main.js"></script>
+
+  <!-- Predict Page JavaScript -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.getElementById('soil-form');
+        const clearBtn = document.getElementById('clear-btn');
+        const inputs = form.querySelectorAll('input[type="text"]');
+        
+        // Handle clear form button
+        clearBtn.addEventListener('click', function() {
+            // Clear all input fields
+            inputs.forEach(input => {
+                input.value = '';
+                input.style.borderColor = '';
+            });
+            
+            // Show success message
+            showToast('Form cleared successfully!', 'success');
+        });
+        
+        // Clear validation styling on input
+        inputs.forEach(input => {
+            input.addEventListener('input', function() {
+                this.style.borderColor = '';
+            });
+        });
+        
+        // Auto-hide toast messages after 5 seconds
+        const toasts = document.querySelectorAll('.toast');
+        toasts.forEach(toast => {
+            setTimeout(() => {
+                closeToast(toast.querySelector('.toast-close'));
+            }, 5000);
+        });
+        
+        // Handle form submission errors
+        const form = document.getElementById('soil-form');
+        form.addEventListener('submit', function(e) {
+            // Clear any existing error toasts
+            const existingToasts = document.querySelectorAll('.toast.error');
+            existingToasts.forEach(toast => {
+                closeToast(toast.querySelector('.toast-close'));
+            });
+        });
+    });
+    
+    // Toast functions
+    function closeToast(closeBtn) {
+        const toast = closeBtn.closest('.toast');
+        toast.style.animation = 'slideOutRight 0.3s ease-out forwards';
+        setTimeout(() => {
+            toast.remove();
+        }, 300);
+    }
+    
+    // Function to show toast messages
+    function showToast(message, type) {
+        const toastContainer = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        toast.className = `toast ${type}`;
+        toast.innerHTML = `
+            <div class="toast-icon">
+                ${type === 'success' ? '✓' : '⚠'}
+            </div>
+            <div class="toast-content">
+                ${message}
+            </div>
+            <button class="toast-close" onclick="closeToast(this)">×</button>
+            <div class="toast-progress"></div>
+        `;
+        toastContainer.appendChild(toast);
+        
+        // Auto-hide after 3 seconds
+        setTimeout(() => {
+            if (toast.parentNode) {
+                closeToast(toast.querySelector('.toast-close'));
+            }
+        }, 3000);
+    }
+  </script>
+
+</body>
+
+</html>

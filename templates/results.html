@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Prediction Results - Leveraging Soil Health for Predictive Crop Yield and Survival Analysis</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+  <link href="../static/img/favicon.png" rel="icon">
+  <link href="../static/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Icon Font Stylesheet -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="../static/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../static/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="../static/vendor/aos/aos.css" rel="stylesheet">
+  <link href="../static/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="../static/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="../static/css/main.css" rel="stylesheet">
+  <!-- Results CSS -->
+  <link href="../static/css/results.css" rel="stylesheet">
+  <!-- Beautiful Results CSS -->
+  <link href="../static/css/results-beautiful.css" rel="stylesheet">
+
+</head>
+
+<body class="index-page">
+
+  <header id="header" class="header d-flex align-items-center sticky-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center">
+
+      <a href="/home" class="logo d-flex align-items-center me-auto">
+        <h1 style="color: #366730;"><i class="fa fa-seedling me-2"></i> Soil<span style="color:#d9232d;">Health</span></h1>
+      </a>
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="/home">Home</a></li>
+          <li class="dropdown">
+            <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Data Visualization</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="/graph1">Crop Visualization</a></li>
+              <li><a class="dropdown-item" href="/graph2">Yield Visualization</a></li>
+              <li><a class="dropdown-item" href="/graph3">Survival Visualization</a></li>
+            </ul>
+          </li>
+          <li class="dropdown">
+            <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Notebooks</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="../static/FICFormer.html">FICFormer Notebook</a></li>
+              <li><a class="dropdown-item" href="../static/ExtensionFormer.html">Extension Former Notebook</a></li>
+            </ul>
+          </li>
+          <li><a href="/">Logout</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- Results Section -->
+    <section id="results" class="results section">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-12">
+            <div class="results-header text-center">
+              <h2 class="section-title">Soil Health Analysis Results</h2>
+              <p class="section-subtitle">AI-powered analysis of your soil health data for crop yield and survival prediction</p>
+            </div>
+
+            <!-- Crop Prediction Results -->
+            <div class="results-container">
+              <div class="crop-results-grid">
+                <!-- Crop Information Card -->
+                <div class="crop-info-card">
+                  <div class="crop-header">
+                    <div class="crop-icon">
+                      <i class="fas fa-seedling"></i>
+                    </div>
+                    <div class="crop-details">
+                      <h3 class="crop-name">{{ crop }}</h3>
+                      <p class="crop-category">Recommended Crop</p>
+                    </div>
+                  </div>
+                  <div class="crop-description">
+                    <p>Based on your soil health analysis, {{ crop }} is the most suitable crop for your soil conditions. This recommendation is generated using advanced machine learning models that analyze multiple soil parameters.</p>
+                  </div>
+                </div>
+
+                <!-- Yield Prediction Card -->
+                <div class="prediction-card yield-card">
+                  <div class="prediction-header">
+                    <div class="prediction-icon">
+                      <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h4>Predicted Yield</h4>
+                  </div>
+                  <div class="prediction-value">
+                    <span class="value">{{ yield_pred }}</span>
+                    <span class="unit">kg/ha</span>
+                  </div>
+                  <div class="prediction-status {% if yield_pred > 3000 %}excellent{% elif yield_pred > 2000 %}good{% elif yield_pred > 1000 %}fair{% else %}poor{% endif %}">
+                    <i class="fas fa-{% if yield_pred > 3000 %}check-circle{% elif yield_pred > 2000 %}thumbs-up{% elif yield_pred > 1000 %}minus-circle{% else %}exclamation-triangle{% endif %}"></i>
+                    <span>{% if yield_pred > 3000 %}Excellent{% elif yield_pred > 2000 %}Good{% elif yield_pred > 1000 %}Fair{% else %}Needs Improvement{% endif %}</span>
+                  </div>
+                </div>
+
+                <!-- Survival Rate Card -->
+                <div class="prediction-card survival-card">
+                  <div class="prediction-header">
+                    <div class="prediction-icon">
+                      <i class="fas fa-heart"></i>
+                    </div>
+                    <h4>Survival Rate</h4>
+                  </div>
+                  <div class="prediction-value">
+                    <span class="value">{{ survival_rate }}</span>
+                    <span class="unit">%</span>
+                  </div>
+                  <div class="prediction-status {% if survival_rate > 80 %}excellent{% elif survival_rate > 60 %}good{% elif survival_rate > 40 %}fair{% else %}poor{% endif %}">
+                    <i class="fas fa-{% if survival_rate > 80 %}check-circle{% elif survival_rate > 60 %}thumbs-up{% elif survival_rate > 40 %}minus-circle{% else %}exclamation-triangle{% endif %}"></i>
+                    <span>{% if survival_rate > 80 %}Excellent{% elif survival_rate > 60 %}Good{% elif survival_rate > 40 %}Fair{% else %}Needs Improvement{% endif %}</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Detailed Analysis Section -->
+              <div class="analysis-details">
+                <h3 class="analysis-title">Detailed Analysis</h3>
+                <div class="analysis-grid">
+                  <div class="analysis-card">
+                    <div class="analysis-icon">
+                      <i class="fas fa-leaf"></i>
+                    </div>
+                    <h5>Soil Health Score</h5>
+                    <div class="score-circle">
+                      <span class="score">{% set soil_score = ((yield_pred / 5000) * 50 + (survival_rate / 100) * 50) | round %}{{ soil_score }}</span>
+                      <span class="score-label">/100</span>
+                    </div>
+                    <p class="score-description">{% if soil_score > 80 %}Excellent soil health{% elif soil_score > 60 %}Good soil health{% elif soil_score > 40 %}Fair soil health{% else %}Poor soil health - needs improvement{% endif %}</p>
+                  </div>
+
+                  <div class="analysis-card">
+                    <div class="analysis-icon">
+                      <i class="fas fa-thermometer-half"></i>
+                    </div>
+                    <h5>Optimal Conditions</h5>
+                    <div class="conditions-list">
+                      <div class="condition-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>pH Level: 6.0-7.5 (optimal)</span>
+                      </div>
+                      <div class="condition-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Temperature: 20-30°C</span>
+                      </div>
+                      <div class="condition-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Moisture: 60-80%</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="analysis-card">
+                    <div class="analysis-icon">
+                      <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h5>Growing Season</h5>
+                    <div class="season-info">
+                      <div class="season-item">
+                        <strong>Planting:</strong> Spring (March-May)
+                      </div>
+                      <div class="season-item">
+                        <strong>Harvest:</strong> Fall (September-November)
+                      </div>
+                      <div class="season-item">
+                        <strong>Duration:</strong> 6-8 months
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="analysis-card">
+                    <div class="analysis-icon">
+                      <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h5>Recommendations</h5>
+                    <div class="recommendations-list">
+                      <div class="recommendation-item">
+                        <i class="fas fa-arrow-right"></i>
+                        <span>Maintain optimal soil pH levels (6.0-7.5)</span>
+                      </div>
+                      <div class="recommendation-item">
+                        <i class="fas fa-arrow-right"></i>
+                        <span>Ensure adequate irrigation and drainage</span>
+                      </div>
+                      <div class="recommendation-item">
+                        <i class="fas fa-arrow-right"></i>
+                        <span>Apply balanced fertilizers based on soil test</span>
+                      </div>
+                      <div class="recommendation-item">
+                        <i class="fas fa-arrow-right"></i>
+                        <span>Monitor soil moisture regularly</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="results-actions">
+                <div class="action-buttons-grid">
+                  <a href="/prediction" class="action-btn primary">
+                    <i class="fas fa-plus"></i>
+                    <span>New Analysis</span>
+                  </a>
+                  <button class="action-btn secondary" onclick="downloadResults()">
+                    <i class="fas fa-download"></i>
+                    <span>Download Report</span>
+                  </button>
+                  <a href="/home" class="action-btn outline">
+                    <i class="fas fa-home"></i>
+                    <span>Back to Home</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer" class="footer dark-background">
+    <div class="container copyright text-center mt-2">
+      <p>© <span>Copyright</span> <span>All Rights Reserved Designed by <a href="#">SoilHealth</a> Distributed by <a href="#">SoilHealth</span></p>
+    </div>
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="../static/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="../static/vendor/php-email-form/validate.js"></script>
+  <script src="../static/vendor/aos/aos.js"></script>
+  <script src="../static/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="../static/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="../static/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="../static/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="../static/vendor/waypoints/noframework.waypoints.js"></script>
+  <script src="../static/vendor/swiper/swiper-bundle.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="../static/js/main.js"></script>
+
+  <!-- Results JavaScript -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Animate score circles
+      animateScoreCircles();
+      
+      // Add entrance animations
+      addEntranceAnimations();
+      
+      // Initialize tooltips if any
+      initializeTooltips();
+    });
+    
+    function animateScoreCircles() {
+      const scoreCircles = document.querySelectorAll('.score-circle');
+      scoreCircles.forEach(circle => {
+        const scoreText = circle.querySelector('.score').textContent;
+        const score = parseInt(scoreText) || 0;
+        animateCircle(circle, score);
+      });
+    }
+    
+    function animateCircle(circle, targetScore) {
+      let currentScore = 0;
+      const increment = targetScore / 50; // 50 steps
+      const interval = setInterval(() => {
+        currentScore += increment;
+        if (currentScore >= targetScore) {
+          currentScore = targetScore;
+          clearInterval(interval);
+        }
+        circle.querySelector('.score').textContent = Math.round(currentScore);
+      }, 30);
+    }
+    
+    function addEntranceAnimations() {
+      const cards = document.querySelectorAll('.crop-info-card, .prediction-card, .analysis-card');
+      cards.forEach((card, index) => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(30px)';
+        setTimeout(() => {
+          card.style.transition = 'all 0.6s ease';
+          card.style.opacity = '1';
+          card.style.transform = 'translateY(0)';
+        }, index * 100);
+      });
+    }
+    
+    function initializeTooltips() {
+      // Add any tooltip functionality here if needed
+      const tooltipElements = document.querySelectorAll('[data-tooltip]');
+      tooltipElements.forEach(element => {
+        element.addEventListener('mouseenter', showTooltip);
+        element.addEventListener('mouseleave', hideTooltip);
+      });
+    }
+    
+    function showTooltip(event) {
+      const tooltip = document.createElement('div');
+      tooltip.className = 'custom-tooltip';
+      tooltip.textContent = event.target.getAttribute('data-tooltip');
+      document.body.appendChild(tooltip);
+      
+      const rect = event.target.getBoundingClientRect();
+      tooltip.style.left = rect.left + rect.width / 2 - tooltip.offsetWidth / 2 + 'px';
+      tooltip.style.top = rect.top - tooltip.offsetHeight - 10 + 'px';
+    }
+    
+    function hideTooltip() {
+      const tooltip = document.querySelector('.custom-tooltip');
+      if (tooltip) {
+        tooltip.remove();
+      }
+    }
+    
+    function downloadResults() {
+      // Create comprehensive report content
+      const cropName = document.querySelector('.crop-name').textContent;
+      const yieldValue = document.querySelector('.yield-card .value').textContent;
+      const survivalValue = document.querySelector('.survival-card .value').textContent;
+      const soilScoreElement = document.querySelector('.score');
+      const soilScore = soilScoreElement ? soilScoreElement.textContent : 'N/A';
+      
+      const reportContent = `
+Soil Health Analysis Report
+==========================
+
+Crop Recommendation: ${cropName}
+Predicted Yield: ${yieldValue} kg/ha
+Survival Rate: ${survivalValue}%
+Soil Health Score: ${soilScore}/100
+
+Generated on: ${new Date().toLocaleDateString()}
+Generated by: SoilHealth Analysis System
+
+---
+This report was generated using advanced machine learning models
+for soil health analysis and crop yield prediction.
+      `;
+      
+      // Download text file
+      const blob = new Blob([reportContent], { type: 'text/plain' });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `soil_health_report_${cropName.toLowerCase().replace(/\s+/g, '_')}.txt`;
+      a.click();
+      window.URL.revokeObjectURL(url);
+    }
+    
+    // Add custom tooltip styles
+    const style = document.createElement('style');
+    style.textContent = `
+      .custom-tooltip {
+        position: absolute;
+        background: #333;
+        color: white;
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-size: 14px;
+        z-index: 1000;
+        pointer-events: none;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      }
+      
+      .custom-tooltip::after {
+        content: '';
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        margin-left: -5px;
+        border-width: 5px;
+        border-style: solid;
+        border-color: #333 transparent transparent transparent;
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+
+</body>
+
+</html>

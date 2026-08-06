@@ -1,0 +1,62 @@
+1. Crop 
+-----------------------------
+1. Importing the packages
+2. Exploring the dataset 
+	- synthatic dataset generation
+3. Data processing and cleaning
+	- using Pandas Dataframe
+	
+4. Visualization the data using seaborn and matplotlib
+5. label Encoding
+	- Processing the Data str to int
+6. Splitting the data to train and test
+7. Building the model
+	- Random Forest Classifier
+	- XGBoost Classifier
+	
+	- Voting Classifier
+8. Training the model
+9. Comparison
+--------------------------------
+2. Yield &  Survival Prediction
+----------
+1. Importing the packages
+2. Exploring the dataset 
+	- synthatic dataset genaration
+3. Data processing and cleaning
+	- using Pandas Dataframe
+	
+4. Visualization the data using seaborn and matplotlib
+5. label Encoding
+	- Processing the Data str to int
+6. Splitting the data to train and test
+7. Building the model
+	- Random Forest Regressor
+	- XGBoost Regressor
+	- Stacking Regressor
+8. Training the model
+9. Comparison
+
+Front End:
+---------------
+
+1. Flask Framework with SQLite for signup and signin
+2. Importing the packages
+3. User gives input as Feature Values 
+4. The given input is preprocessed for prediction
+5. Trained model is used for prediction
+6. Final outcome is displayed through frontend
+
+Note: XAI - LIME and SHAP is used for Data visualizations 
+
+Dataset links:
+---------------
+synthetic dataset
+
+Extension:
+-----------
+	- Voting classifier ( Adaboost with RF + Bagging with DT + Light GBM) in Crop prediction used as extension.
+	- Stacking Regressor ((Adaboost, XGBoost, MLP, LightGBM) meta model Catboost) in Survival and Yied predictions used as extension.
+	- To enhance interpretability, we also applied XAI techniques (LIME and SHAP) to explain feature importance and improve model transparency.
+	- Furthermore, we employed XAI techniques (LIME and SHAP) to interpret feature importance, enhancing transparency and supporting informed clinical decision-making.
+	- Along with this extension we used Flask Framework for UI for user provides input for prediction using trained models for dataset

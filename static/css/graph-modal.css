@@ -1,0 +1,158 @@
+/* Graph Modal and Zoom Styles */
+
+.graph-image-container {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.zoom-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  cursor: pointer;
+}
+
+.graph-image-container:hover .zoom-overlay {
+  opacity: 1;
+}
+
+.zoom-overlay i {
+  color: white;
+  font-size: 2rem;
+}
+
+/* Modal Styles */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.9);
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+  position: relative;
+  margin: auto;
+  padding: 20px;
+  width: 90%;
+  max-width: 1200px;
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: center;
+}
+
+.modal-image {
+  max-width: 100%;
+  max-height: 80vh;
+  object-fit: contain;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.modal-caption {
+  margin-top: 20px;
+  color: white;
+}
+
+.modal-caption h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 25px;
+  color: white;
+  font-size: 35px;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 10000;
+}
+
+.close:hover {
+  color: #d9232d;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .modal-content {
+    width: 95%;
+    padding: 10px;
+  }
+  
+  .modal-image {
+    max-height: 70vh;
+  }
+  
+  .close {
+    top: 5px;
+    right: 15px;
+    font-size: 30px;
+  }
+}
+
+/* Crop Prediction Specific Styles */
+.hero-title {
+  color: #366730;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  color: #366730;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.graph-title {
+  color: #366730;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.graph-description {
+  color: #6c757d;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* Enhanced hover effects for crop prediction theme */
+.graph-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(54, 103, 48, 0.2);
+}
+
+.graph-card:hover .graph-title {
+  color: #d9232d;
+  transition: color 0.3s ease;
+}
+
+/* Crop prediction specific modal styling */
+.modal-caption h3 {
+  color: #366730;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 10px 20px;
+  border-radius: 25px;
+  display: inline-block;
+  backdrop-filter: blur(10px);
+}
